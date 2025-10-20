@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XCMG - Homologação de Componentes</title>
+    <style>
+        /* XCMG Brand Colors */
+        :root {
+            --xcmg-blue: #003366;
+            --xcmg-yellow: #FFCC00;
+            --xcmg-light-blue: #0066CC;
+            --xcmg-dark-blue: #002244;
+            --xcmg-gray: #F5F5F5;
+            --xcmg-text: #333333;
+            --status-aguardando: #FFA500;
+            --status-avaliacao: #4169E1;
+            --status-teste: #9370DB;
+            --status-homologado: #32CD32;
+            --status-reprovado: #DC143C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--xcmg-gray);
+            color: var(--xcmg-text);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--xcmg-blue) 0%, var(--xcmg-light-blue) 100%);
+            color: white;
+            padding: 25px 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .logo-container {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .xcmg-logo-svg {
+            width: 140px;
+            height: auto;
+        }
+
+        .logo-divider {
+            width: 3px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--xcmg-yellow), #FFD700);
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header-title {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            font-size: 13px;
+            color: var(--xcmg-yellow);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .toolbar {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--xcmg-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--xcmg-dark-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,51,102,0.3);
+        }
+
+        .btn-secondary {
+            background-color: var(--xcmg-yellow);
+            color: var(--xcmg-blue);
+        }
+
+        .btn-secondary:hover {
+            background-color: #FFD700;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255,204,0,0.3);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 40px 10px 15px;
+            border: 2px solid var(--xcmg-blue);
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--xcmg-yellow);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--xcmg-blue);
+            font-size: 16px;
+        }
+
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .filter-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--xcmg-blue);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--xcmg-yellow);
+        }
+
+        .filter-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .filter-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-item label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--xcmg-blue);
+        }
+
+        .filter-item select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--xcmg-blue) 0%, var(--xcmg-light-blue) 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px 10px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            border-right: 1px solid rgba(255,255,255,0.2);
+            white-space: nowrap;
+        }
+
+        th:last-child {
+            border-right: none;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        td {
+            padding: 12px 10px;
+            font-size: 12px;
+            border-right: 1px solid #f0f0f0;
+        }
+
+        td:last-child {
+            border-right: none;
+        }
+
+        .item-photo {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .item-photo:hover {
+            transform: scale(1.1);
+            border-color: var(--xcmg-blue);
+        }
+
+        .no-photo {
+            width: 60px;
+            height: 60px;
+            background-color: #e0e0e0;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #999;
+            text-align: center;
+            border: 2px dashed #ccc;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .status-aguardando {
+            background-color: #FFF3E0;
+            color: #E65100;
+            border: 1px solid #FFB74D;
+        }
+
+        .status-avaliacao {
+            background-color: #E3F2FD;
+            color: #1565C0;
+            border: 1px solid #64B5F6;
+        }
+
+        .status-teste {
+            background-color: #F3E5F5;
+            color: #6A1B9A;
+            border: 1px solid #BA68C8;
+        }
+
+        .status-homologado {
+            background-color: #E8F5E9;
+            color: #2E7D32;
+            border: 1px solid #81C784;
+        }
+
+        .status-reprovado {
+            background-color: #FFEBEE;
+            color: #C62828;
+            border: 1px solid #E57373;
+        }
+
+        .priority-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .priority-alta {
+            background-color: #FFEBEE;
+            color: #C62828;
+        }
+
+        .priority-media {
+            background-color: #FFF3E0;
+            color: #E65100;
+        }
+
+        .priority-baixa {
+            background-color: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--xcmg-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .stat-card.yellow {
+            border-left-color: var(--xcmg-yellow);
+        }
+
+        .stat-card.green {
+            border-left-color: #32CD32;
+        }
+
+        .stat-card.red {
+            border-left-color: #DC143C;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--xcmg-blue);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .footer {
+            background: var(--xcmg-blue);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-tagline {
+            font-size: 14px;
+            color: var(--xcmg-yellow);
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .action-icons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--xcmg-blue);
+            font-size: 18px;
+            padding: 6px;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .icon-btn:hover {
+            background-color: var(--xcmg-yellow);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Modal para Novo Item */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 700px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--xcmg-yellow);
+        }
+
+        .modal-header h2 {
+            color: var(--xcmg-blue);
+            font-size: 24px;
+        }
+
+        .close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: var(--xcmg-blue);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--xcmg-blue);
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--xcmg-yellow);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        /* Lightbox for larger images */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border: 5px solid white;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--xcmg-yellow);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo-section">
+                    <img src="images/XCMG_logo.svg.png" alt="LogoXCMG" class="xcmg-logo-svg">
+                </div>
+            </div>
+            <div class="logo-divider"></div>
+            <div class="header-text">
+                <div class="header-title">Homologação de Componentes</div>
+                <div class="tagline">Engenharia de Aplicação</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Statistics Section -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-value" id="totalItems">15</div>
+                <div class="stat-label">Total de Itens</div>
+            </div>
+            <div class="stat-card yellow">
+                <div class="stat-value" id="inProgressItems">12</div>
+                <div class="stat-label">Em Andamento</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-value" id="completedItems">3</div>
+                <div class="stat-label">Concluídos</div>
+            </div>
+            <div class="stat-card red">
+                <div class="stat-value" id="rejectedItems">0</div>
+                <div class="stat-label">Reprovados</div>
+            </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <button class="btn btn-primary" onclick="openNewItemModal()">+ Novo Item</button>
+            <button class="btn btn-secondary" onclick="generateReport()">📊 Relatório</button>
+            <button class="btn btn-secondary" onclick="exportToExcel()">📤 Exportar</button>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Pesquisar itens..." onkeyup="searchTable()">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-title">Filtros</div>
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label>Status</label>
+                    <select id="filterStatus" onchange="filterTable()">
+                        <option value="">Todos</option>
+                        <option value="Aguardando Submissão">Aguardando Submissão</option>
+                        <option value="Em Avaliação">Em Avaliação</option>
+                        <option value="Em Teste">Em Teste</option>
+                        <option value="Homologado">Homologado</option>
+                        <option value="Reprovado">Reprovado</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>Fornecedor</label>
+                    <select id="filterFornecedor" onchange="filterTable()">
+                        <option value="">Todos</option>
+                        <option value="Coyote">Coyote</option>
+                        <option value="Danfoss">Danfoss</option>
+                        <option value="XCMG China">XCMG China</option>
+                        <option value="XCMG">XCMG</option>
+                        <option value="Axxtech">Axxtech</option>
+                        <option value="GHT (BRPesa)">GHT (BRPesa)</option>
+                        <option value="Pesebem">Pesebem</option>
+                        <option value="XCMG Brasil">XCMG Brasil</option>
+                        <option value="California Brasil">California Brasil</option>
+                        <option value="GHT (SMG)">GHT (SMG)</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>Categoria</label>
+                    <select id="filterCategoria" onchange="filterTable()">
+                        <option value="">Todas</option>
+                        <option value="Carregadeira">Carregadeira</option>
+                        <option value="Caminhão">Caminhão</option>
+                        <option value="Escavadeira">Escavadeira</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>Prioridade</label>
+                    <select id="filterPrioridade" onchange="filterTable()">
+                        <option value="">Todas</option>
+                        <option value="Alta">Alta</option>
+                        <option value="Média">Média</option>
+                        <option value="Baixa">Baixa</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <table id="itemsTable">
+                <thead>
+                    <tr>
+                        <th>Imagens</th>
+                        <th>Título</th>
+                        <th>Máquina</th>
+                        <th>Fornecedor</th>
+                        <th>Categoria</th>
+                        <th>Status</th>
+                        <th>Data Início</th>
+                        <th>Data Conclusão</th>
+                        <th>Responsável</th>
+                        <th>Prioridade</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Dados serão inseridos aqui via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal para Novo Item -->
+    <div id="newItemModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Novo Item de Homologação</h2>
+                <span class="close" onclick="closeNewItemModal()">&times;</span>
+            </div>
+            <form id="newItemForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Título *</label>
+                        <input type="text" id="titulo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Máquina *</label>
+                        <input type="text" id="codigoItem" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Fornecedor *</label>
+                        <select id="fornecedor" required>
+                            <option value="">Selecione...</option>
+                            <option value="Coyote">Coyote</option>
+                            <option value="Danfoss">Danfoss</option>
+                            <option value="XCMG China">XCMG China</option>
+                            <option value="Axxtech">Axxtech</option>
+                            <option value="GHT (BRPesa)">GHT (BRPesa)</option>
+                            <option value="Pesebem">Pesebem</option>
+                            <option value="XCMG Brasil">XCMG Brasil</option>
+                            <option value="California Brasil">California Brasil</option>
+                            <option value="GHT (SMG)">GHT (SMG)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Categoria *</label>
+                        <select id="categoria" required>
+                            <option value="">Selecione...</option>
+                            <option value="Carregadeira">Carregadeira</option>
+                            <option value="Caminhão">Caminhão</option>
+                            <option value="Escavadeira">Escavadeira</option>
+                            <option value="Escavadeira">Motoniveladora</option>
+                            <option value="Escavadeira">Britador</option>
+                            <option value="Escavadeira">Peneirador</option>
+                            <option value="Escavadeira">Perfuratriz</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Status *</label>
+                        <select id="status" required>
+                            <option value="">Selecione...</option>
+                            <option value="Aguardando Submissão">Aguardando Submissão</option>
+                            <option value="Em Avaliação">Em Avaliação</option>
+                            <option value="Em Teste">Em Teste</option>
+                            <option value="Homologado">Homologado</option>
+                            <option value="Reprovado">Reprovado</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Prioridade *</label>
+                        <select id="prioridade" required>
+                            <option value="">Selecione...</option>
+                            <option value="Alta">Alta</option>
+                            <option value="Média">Média</option>
+                            <option value="Baixa">Baixa</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Data Início *</label>
+                        <input type="date" id="dataInicio" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Data Conclusão</label>
+                        <input type="date" id="dataConclusao">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Responsável *</label>
+                    <input type="text" id="responsavel" required>
+                </div>
+                <div class="form-group">
+                    <label>Observações</label>
+                    <textarea id="observacoes" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Foto do Item</label>
+                    <input type="file" id="fotoItem" accept="image/*">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeNewItemModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lightbox para visualização de imagem -->
+    <div id="imageLightbox" class="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img class="lightbox-content" id="lightboxImage" src="" alt="Imagem do Item">
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>XCMG - Solid To Succeed</p>
+            <p class="footer-tagline">Engenharia de Aplicação</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dados de exemplo
+        const itemsData = [
+            {
+                foto: ['images/cabecoteengate1.png', 'images/cabecoteengate2.png'],
+                titulo: 'CEC-XC958BR Cabeçote engate rápido',
+                codigo: 'LW500BRI',
+                fornecedor: 'Coyote',
+                categoria: 'Carregadeira',
+                status: 'Homologado',
+                dataInicio: '15/01/2025',
+                dataConclusao: '28/02/2025',
+                responsavel: 'Henrique Rodrigues',
+                prioridade: 'Alta'
+            },
+            {
+                foto: '',
+                titulo: 'Sistema hidráulico para Engate rápido',
+                codigo: 'LW500BRI',
+                fornecedor: 'Coyote',
+                categoria: 'Carregadeira',
+                status: 'Homologado',
+                dataInicio: '20/01/2025',
+                dataConclusao: '10/03/2025',
+                responsavel: 'Henrique Rodrigues',
+                prioridade: 'Alta'
+            },
+            {
+                foto: 'images/Ariete.png',
+                titulo: 'Aríete ACXCMG-6000 6 metros',
+                codigo: 'LW500BRI',
+                fornecedor: 'Coyote',
+                categoria: 'Carregadeira',
+                status: 'Homologado',
+                dataInicio: '25/01/2025',
+                dataConclusao: '15/03/2025',
+                responsavel: 'Henrique Rodrigues',
+                prioridade: 'Média'
+            },
+            {
+                foto: ['images/cabecoteengate1.png', 'images/cabecoteengate2.png'],
+                titulo: 'CEC-XC958BR Cabeçote engate rápido',
+                codigo: 'XC958BR',
+                fornecedor: 'Coyote',
+                categoria: 'Carregadeira',
+                status: 'Em Avaliação',
+                dataInicio: '01/02/2025',
+                dataConclusao: '',
+                responsavel: 'Elisa Marques',
+                prioridade: 'Alta'
+            },
+            {
+                foto: '',
+                titulo: 'Sistema hidráulico para Engate rápido',
+                codigo: 'XC958BR',
+                fornecedor: 'Coyote',
+                categoria: 'Carregadeira',
+                status: 'Em Avaliação',
+                dataInicio: '05/02/2025',
+                dataConclusao: '',
+                responsavel: 'Elisa Marques',
+                prioridade: 'Alta'
+            },
+            {
+                foto: 'images/Ariete.png',
+                titulo: 'Aríete ACXCMG-6000 6 metros',
+                codigo: 'XC958BR',
+                fornecedor: 'Coyote',
+                categoria: 'Carregadeira',
+                status: 'Em Avaliação',
+                dataInicio: '10/02/2025',
+                dataConclusao: '',
+                responsavel: 'Elisa Marques',
+                prioridade: 'Média'
+            },
+            {
+                foto: 'images/joystick.png',
+                titulo: 'Joystick - JS1-H Steer by Wire',
+                codigo: 'Carregadeiras',
+                fornecedor: 'Danfoss',
+                categoria: 'Carregadeira',
+                status: 'Em Avaliação',
+                dataInicio: '15/02/2025',
+                dataConclusao: '',
+                responsavel: 'Elisa Marques',
+                prioridade: 'Alta'
+            },
+            {
+                foto: 'images/lw1200.png',
+                titulo: 'Contrapeso',
+                codigo: 'LW1200KN',
+                fornecedor: 'XCMG China',
+                categoria: 'Carregadeira',
+                status: 'Em Teste',
+                dataInicio: '20/02/2025',
+                dataConclusao: '',
+                responsavel: 'Elisa Marques',
+                prioridade: 'Média'
+            },
+            {
+                foto: 'images/lubificacaoautomatica.png',
+                titulo: 'Sistema de lubrificação automática',
+                codigo: 'XGA5905',
+                fornecedor: 'XCMG',
+                categoria: 'Caminhão',
+                status: 'Em Avaliação',
+                dataInicio: '25/02/2025',
+                dataConclusao: '',
+                responsavel: 'Elisa Marques',
+                prioridade: 'Média'
+            },
+            {
+                foto: '',
+                titulo: 'Parametrização - Eixo diferencial',
+                codigo: 'XGA5905',
+                fornecedor: 'Axxtech',
+                categoria: 'Caminhão',
+                status: 'Em Avaliação',
+                dataInicio: '01/03/2025',
+                dataConclusao: '',
+                responsavel: 'Elisa Marques',
+                prioridade: 'Alta'
+            },
+            {
+                foto: ['images/balanca1.png', 'images/balanca2.png'],
+                titulo: 'Sistema de Balança',
+                codigo: 'XE2000',
+                fornecedor: 'GHT (BRPesa)',
+                categoria: 'Escavadeira',
+                status: 'Em Avaliação',
+                dataInicio: '05/03/2025',
+                dataConclusao: '',
+                responsavel: 'Elisa Marques',
+                prioridade: 'Média'
+            },
+            {
+                foto: 'images/balanca.png',
+                titulo: 'Sistema de Balança',
+                codigo: 'Caminhão 3 Eixos',
+                fornecedor: 'Pesebem',
+                categoria: 'Caminhão',
+                status: 'Em Avaliação',
+                dataInicio: '10/03/2025',
+                dataConclusao: '',
+                responsavel: 'Elisa Marques',
+                prioridade: 'Baixa'
+            },
+            {
+                foto: 'images/assentoauxiliar.png',
+                titulo: 'Assento Auxiliar',
+                codigo: 'XG90H',
+                fornecedor: 'XCMG Brasil',
+                categoria: 'Caminhão',
+                status: 'Em Avaliação',
+                dataInicio: '15/03/2025',
+                dataConclusao: '',
+                responsavel: 'Elisa Marques',
+                prioridade: 'Baixa'
+            },
+            {
+                foto: 'images/suportefeixedemola.png',
+                titulo: 'Suporte Feixe de Molas',
+                codigo: 'XGA5905',
+                fornecedor: 'California Brasil',
+                categoria: 'Caminhão',
+                status: 'Em Avaliação',
+                dataInicio: '20/03/2025',
+                dataConclusao: '',
+                responsavel: 'Elisa Marques',
+                prioridade: 'Média'
+            },
+            {
+                foto: 'images/protecaoincendio.png',
+                titulo: 'Proteção para incêndio',
+                codigo: 'XE5600',
+                fornecedor: 'GHT (SMG)',
+                categoria: 'Escavadeira',
+                status: 'Aguardando Submissão',
+                dataInicio: '25/03/2025',
+                dataConclusao: '',
+                responsavel: 'Elisa Marques',
+                prioridade: 'Alta'
+            }
+        ];
+
+        // Função para obter classe de status
+        function getStatusClass(status) {
+            const statusMap = {
+                'Aguardando Submissão': 'status-aguardando',
+                'Em Avaliação': 'status-avaliacao',
+                'Em Teste': 'status-teste',
+                'Homologado': 'status-homologado',
+                'Reprovado': 'status-reprovado'
+            };
+            return statusMap[status] || '';
+        }
+
+        // Função para obter classe de prioridade
+        function getPriorityClass(prioridade) {
+            const priorityMap = {
+                'Alta': 'priority-alta',
+                'Média': 'priority-media',
+                'Baixa': 'priority-baixa'
+            };
+            return priorityMap[prioridade] || '';
+        }
+
+        // Função para renderizar a tabela
+        function renderTable(data = itemsData) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            data.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        ${Array.isArray(item.foto) && item.foto.length > 0 ? 
+                            item.foto.map(f => 
+                                `<img src="${f}" alt="${item.titulo}" class="item-photo" onclick="openLightbox('${f}')">`
+                            ).join('') 
+                            : (item.foto ? 
+                                `<img src="${item.foto}" alt="${item.titulo}" class="item-photo" onclick="openLightbox('${item.foto}')">`
+                                : `<div class="no-photo">Sem foto</div>`)
+                        }
+                    </td>
+                    <td>${item.titulo}</td>
+                    <td>${item.codigo}</td>
+                    <td>${item.fornecedor}</td>
+                    <td>${item.categoria}</td>
+                    <td><span class="status-badge ${getStatusClass(item.status)}">${item.status}</span></td>
+                    <td>${item.dataInicio}</td>
+                    <td>${item.dataConclusao || '-'}</td>
+                    <td>${item.responsavel}</td>
+                    <td><span class="priority-badge ${getPriorityClass(item.prioridade)}">${item.prioridade}</span></td>
+                    <td>
+                        <div class="action-icons">
+                            <button class="icon-btn" title="Visualizar detalhes do item" onclick="viewItem(${index})">👁️</button>
+                            <button class="icon-btn" title="Editar informações do item" onclick="editItem(${index})">✏️</button>
+                            <button class="icon-btn" title="Gerenciar anexos (certificados, laudos, fotos)" onclick="manageAttachments(${index})">📎</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            updateStats(data);
+        }
+
+        // Função para atualizar estatísticas
+        function updateStats(data = itemsData) {
+            const total = data.length;
+            const inProgress = data.filter(item => 
+                item.status === 'Em Avaliação' || item.status === 'Em Teste' || item.status === 'Aguardando Submissão'
+            ).length;
+            const completed = data.filter(item => item.status === 'Homologado').length;
+            const rejected = data.filter(item => item.status === 'Reprovado').length;
+
+            document.getElementById('totalItems').textContent = total;
+            document.getElementById('inProgressItems').textContent = inProgress;
+            document.getElementById('completedItems').textContent = completed;
+            document.getElementById('rejectedItems').textContent = rejected;
+        }
+
+        // Função de pesquisa
+        function searchTable() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const filteredData = itemsData.filter(item => {
+                return item.titulo.toLowerCase().includes(input) ||
+                       item.codigo.toLowerCase().includes(input) ||
+                       item.fornecedor.toLowerCase().includes(input) ||
+                       item.responsavel.toLowerCase().includes(input);
+            });
+            renderTable(filteredData);
+        }
+
+        // Função de filtro
+        function filterTable() {
+            const statusFilter = document.getElementById('filterStatus').value;
+            const fornecedorFilter = document.getElementById('filterFornecedor').value;
+            const categoriaFilter = document.getElementById('filterCategoria').value;
+            const prioridadeFilter = document.getElementById('filterPrioridade').value;
+
+            const filteredData = itemsData.filter(item => {
+                return (!statusFilter || item.status === statusFilter) &&
+                       (!fornecedorFilter || item.fornecedor === fornecedorFilter) &&
+                       (!categoriaFilter || item.categoria === categoriaFilter) &&
+                       (!prioridadeFilter || item.prioridade === prioridadeFilter);
+            });
+            renderTable(filteredData);
+        }
+
+        // Funções de ação
+        function viewItem(index) {
+            const item = itemsData[index];
+            alert(`Visualizando item:\n\nTítulo: ${item.titulo}\nCódigo: ${item.codigo}\nStatus: ${item.status}\nResponsável: ${item.responsavel}`);
+        }
+
+        function editItem(index) {
+            const item = itemsData[index];
+            alert(`Editando item: ${item.titulo}\n\nEsta funcionalidade abrirá um formulário de edição no SharePoint.`);
+        }
+
+        function manageAttachments(index) {
+            const item = itemsData[index];
+            alert(`Gerenciando anexos do item: ${item.titulo}\n\nAqui você poderá:\n- Visualizar anexos existentes\n- Adicionar novos certificados\n- Fazer upload de laudos\n- Adicionar fotos do componente`);
+        }
+
+        // Modal de Novo Item
+        function openNewItemModal() {
+            document.getElementById('newItemModal').style.display = 'block';
+        }
+
+        function closeNewItemModal() {
+            document.getElementById('newItemModal').style.display = 'none';
+            document.getElementById('newItemForm').reset();
+        }
+
+        // Lightbox functions
+        function openLightbox(imageSrc) {
+            const lightbox = document.getElementById('imageLightbox');
+            const lightboxImage = document.getElementById('lightboxImage');
+            lightboxImage.src = imageSrc;
+            lightbox.style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            document.getElementById('imageLightbox').style.display = 'none';
+            document.getElementById('lightboxImage').src = ''; // Clear image source
+        }
+
+        // Fechar modal/lightbox ao clicar fora
+        window.onclick = function(event) {
+            const newItemModal = document.getElementById('newItemModal');
+            const imageLightbox = document.getElementById('imageLightbox');
+
+            if (event.target === newItemModal) {
+                closeNewItemModal();
+            }
+            if (event.target === imageLightbox) {
+                closeLightbox();
+            }
+        }
+
+        // Submissão do formulário
+        document.getElementById('newItemForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newItem = {
+                foto: document.getElementById('fotoItem').files[0] ? URL.createObjectURL(document.getElementById('fotoItem').files[0]) : '',
+                titulo: document.getElementById('titulo').value,
+                codigo: document.getElementById('codigoItem').value,
+                fornecedor: document.getElementById('fornecedor').value,
+                categoria: document.getElementById('categoria').value,
+                status: document.getElementById('status').value,
+                dataInicio: new Date(document.getElementById('dataInicio').value).toLocaleDateString('pt-BR'),
+                dataConclusao: document.getElementById('dataConclusao').value ? 
+                    new Date(document.getElementById('dataConclusao').value).toLocaleDateString('pt-BR') : '',
+                responsavel: document.getElementById('responsavel').value,
+                prioridade: document.getElementById('prioridade').value
+            };
+
+            itemsData.push(newItem);
+            renderTable();
+            closeNewItemModal();
+            alert('Item adicionado com sucesso!');
+        });
+
+        // Função para gerar relatório
+        function generateReport() {
+            const reportContent = `
+=== RELATÓRIO DE HOMOLOGAÇÃO DE COMPONENTES XCMG ===
+
+Total de Itens: ${itemsData.length}
+Homologados: ${itemsData.filter(i => i.status === 'Homologado').length}
+Em Avaliação: ${itemsData.filter(i => i.status === 'Em Avaliação').length}
+Em Teste: ${itemsData.filter(i => i.status === 'Em Teste').length}
+Aguardando Submissão: ${itemsData.filter(i => i.status === 'Aguardando Submissão').length}
+Reprovados: ${itemsData.filter(i => i.status === 'Reprovado').length}
+
+Prioridade Alta: ${itemsData.filter(i => i.prioridade === 'Alta').length}
+Prioridade Média: ${itemsData.filter(i => i.prioridade === 'Média').length}
+Prioridade Baixa: ${itemsData.filter(i => i.prioridade === 'Baixa').length}
+
+Data do Relatório: ${new Date().toLocaleDateString('pt-BR')}
+            `;
+            
+            alert(reportContent);
+            console.log(reportContent);
+        }
+
+        // Função para exportar para Excel
+        function exportToExcel() {
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Título,Código Item,Fornecedor,Categoria,Status,Data Início,Data Conclusão,Responsável,Prioridade\n";
+            
+            itemsData.forEach(item => {
+                csvContent += `"${item.titulo}","${item.codigo}","${item.fornecedor}","${item.categoria}","${item.status}","${item.dataInicio}","${item.dataConclusao}","${item.responsavel}","${item.prioridade}"\n`;
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "homologacao_componentes_xcmg.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Inicializar tabela
+        renderTable();
+    </script>
+</body>
+</html>
