@@ -577,6 +577,188 @@
         .hidden {
             display: none;
         }
+        /* Modal de Confirmação */
+        .confirmation-modal {
+            display: none;
+            position: fixed;
+            z-index: 1500;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .confirmation-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .confirmation-content h3 {
+            color: var(--xcmg-blue);
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .confirmation-content p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .confirmation-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-confirm {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-confirm-yes {
+            background-color: #DC143C;
+            color: white;
+        }
+
+        .btn-confirm-yes:hover {
+            background-color: #A00E2F;
+        }
+
+        .btn-confirm-no {
+            background-color: #ddd;
+            color: #333;
+        }
+
+        .btn-confirm-no:hover {
+            background-color: #bbb;
+        }
+
+        /* Modal de Relatório */
+        .report-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            overflow-y: auto;
+        }
+
+        .report-content {
+            background-color: white;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--xcmg-yellow);
+        }
+
+        .report-header h2 {
+            color: var(--xcmg-blue);
+            font-size: 24px;
+        }
+
+        .report-section {
+            margin-bottom: 30px;
+        }
+
+        .report-section h3 {
+            color: var(--xcmg-blue);
+            font-size: 16px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .report-item {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid var(--xcmg-blue);
+        }
+
+        .report-item-label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .report-item-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--xcmg-blue);
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .report-table th {
+            background-color: var(--xcmg-blue);
+            color: white;
+            padding: 10px;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        .report-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            font-size: 12px;
+        }
+
+        .report-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .report-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .hidden {
+            display: none;
+        }
 
         @media (max-width: 768px) {
             .header-content {
@@ -615,18 +797,18 @@
     </header>
 
     <div class="container">
-        <!-- Statistics Section -->
+         <!-- Statistics Section -->
         <div class="stats-section">
             <div class="stat-card">
-                <div class="stat-value" id="totalItems">15</div>
+                <div class="stat-value" id="totalItems">0</div>
                 <div class="stat-label">Total de Itens</div>
             </div>
             <div class="stat-card yellow">
-                <div class="stat-value" id="inProgressItems">12</div>
+                <div class="stat-value" id="inProgressItems">0</div>
                 <div class="stat-label">Em Andamento</div>
             </div>
             <div class="stat-card green">
-                <div class="stat-value" id="completedItems">3</div>
+                <div class="stat-value" id="completedItems">0</div>
                 <div class="stat-label">Concluídos</div>
             </div>
             <div class="stat-card red">
@@ -668,13 +850,13 @@
                         <option value="Coyote">Coyote</option>
                         <option value="Danfoss">Danfoss</option>
                         <option value="XCMG China">XCMG China</option>
-                        <option value="XCMG">XCMG</option>
                         <option value="Axxtech">Axxtech</option>
                         <option value="GHT (BRPesa)">GHT (BRPesa)</option>
                         <option value="Pesebem">Pesebem</option>
                         <option value="XCMG Brasil">XCMG Brasil</option>
                         <option value="California Brasil">California Brasil</option>
                         <option value="GHT (SMG)">GHT (SMG)</option>
+                        <option value="Outros">Outros</option>
                     </select>
                 </div>
                 <div class="filter-item">
@@ -684,6 +866,10 @@
                         <option value="Carregadeira">Carregadeira</option>
                         <option value="Caminhão">Caminhão</option>
                         <option value="Escavadeira">Escavadeira</option>
+                        <option value="Motoniveladora">Motoniveladora</option>
+                        <option value="Britador">Britador</option>
+                        <option value="Peneirador">Peneirador</option>
+                        <option value="Perfuratriz">Perfuratriz</option>
                         <option value="Outros">Outros</option>
                     </select>
                 </div>
@@ -724,11 +910,11 @@
         </div>
     </div>
 
-    <!-- Modal para Novo Item -->
+    <!-- Modal para Novo Item / Editar Item -->
     <div id="newItemModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Novo Item de Homologação</h2>
+                <h2 id="modalTitle">Novo Item de Homologação</h2>
                 <span class="close" onclick="closeNewItemModal()">&times;</span>
             </div>
             <form id="newItemForm">
@@ -756,6 +942,7 @@
                             <option value="XCMG Brasil">XCMG Brasil</option>
                             <option value="California Brasil">California Brasil</option>
                             <option value="GHT (SMG)">GHT (SMG)</option>
+                            <option value="Outros">Outros</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -765,10 +952,10 @@
                             <option value="Carregadeira">Carregadeira</option>
                             <option value="Caminhão">Caminhão</option>
                             <option value="Escavadeira">Escavadeira</option>
-                            <option value="Escavadeira">Motoniveladora</option>
-                            <option value="Escavadeira">Britador</option>
-                            <option value="Escavadeira">Peneirador</option>
-                            <option value="Escavadeira">Perfuratriz</option>
+                            <option value="Motoniveladora">Motoniveladora</option>
+                            <option value="Britador">Britador</option>
+                            <option value="Peneirador">Peneirador</option>
+                            <option value="Perfuratriz">Perfuratriz</option>
                             <option value="Outros">Outros</option>
                         </select>
                     </div>
@@ -825,6 +1012,102 @@
         </div>
     </div>
 
+    <!-- Modal de Confirmação de Exclusão -->
+    <div id="confirmationModal" class="confirmation-modal">
+        <div class="confirmation-content">
+            <h3>Confirmar Exclusão</h3>
+            <p>Tem certeza de que deseja excluir este item? Esta ação não pode ser desfeita.</p>
+            <div class="confirmation-buttons">
+                <button class="btn-confirm btn-confirm-yes" onclick="confirmDelete()">Sim, Excluir</button>
+                <button class="btn-confirm btn-confirm-no" onclick="cancelDelete()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Relatório -->
+    <div id="reportModal" class="report-modal">
+        <div class="report-content">
+            <div class="report-header">
+                <h2>Relatório de Homologação</h2>
+                <span class="close" onclick="closeReportModal()">&times;</span>
+            </div>
+
+            <div class="report-section">
+                <h3>Resumo Geral</h3>
+                <div class="report-grid">
+                    <div class="report-item">
+                        <div class="report-item-label">Total de Itens</div>
+                        <div class="report-item-value" id="reportTotal">0</div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-item-label">Homologados</div>
+                        <div class="report-item-value" id="reportHomologado">0</div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-item-label">Em Andamento</div>
+                        <div class="report-item-value" id="reportAndamento">0</div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-item-label">Reprovados</div>
+                        <div class="report-item-value" id="reportReprovado">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="report-section">
+                <h3>Distribuição por Status</h3>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Quantidade</th>
+                            <th>Percentual</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportStatusBody">
+                        <!-- Dados serão inseridos aqui -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="report-section">
+                <h3>Distribuição por Fornecedor</h3>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Fornecedor</th>
+                            <th>Quantidade</th>
+                            <th>Percentual</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportFornecedorBody">
+                        <!-- Dados serão inseridos aqui -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="report-section">
+                <h3>Distribuição por Categoria</h3>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Categoria</th>
+                            <th>Quantidade</th>
+                            <th>Percentual</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportCategoriaBody">
+                        <!-- Dados serão inseridos aqui -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="report-footer">
+                <button class="btn btn-secondary" onclick="closeReportModal()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Lightbox para visualização de imagem -->
     <div id="imageLightbox" class="lightbox">
         <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
@@ -833,14 +1116,19 @@
 
     <footer class="footer">
         <div class="footer-content">
-            <p>XCMG - Solid To Succeed</p>
+            <p>&copy;XCMG - Homologação de Componente</p>
             <p class="footer-tagline">Engenharia de Aplicação</p>
         </div>
     </footer>
 
     <script>
-        // Dados de exemplo
-        const itemsData = [
+        // Chave para localStorage
+        const STORAGE_KEY = 'xcmgHomologacaoItems';
+        let currentEditingIndex = -1;
+        let itemToDeleteIndex = -1;
+
+        // Dados de exemplo (padrão)
+        const defaultItemsData = [
             {
                 foto: ['images/cabecoteengate1.png', 'images/cabecoteengate2.png'],
                 titulo: 'CEC-XC958BR Cabeçote engate rápido',
@@ -1023,6 +1311,33 @@
             }
         ];
 
+        // Função para carregar dados do localStorage
+        function loadItemsFromStorage() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                try {
+                    return JSON.parse(stored);
+                } catch (e) {
+                    console.error('Erro ao carregar dados do localStorage:', e);
+                    return defaultItemsData;
+                }
+            }
+            return defaultItemsData;
+        }
+
+        // Função para salvar dados no localStorage
+        function saveItemsToStorage(items) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+            } catch (e) {
+                console.error('Erro ao salvar dados no localStorage:', e);
+                alert('Erro ao salvar dados. Verifique o espaço disponível no navegador.');
+            }
+        }
+
+        // Carregar dados ao iniciar
+        let itemsData = loadItemsFromStorage();
+
         // Função para obter classe de status
         function getStatusClass(status) {
             const statusMap = {
@@ -1074,9 +1389,8 @@
                     <td><span class="priority-badge ${getPriorityClass(item.prioridade)}">${item.prioridade}</span></td>
                     <td>
                         <div class="action-icons">
-                            <button class="icon-btn" title="Visualizar detalhes do item" onclick="viewItem(${index})">👁️</button>
-                            <button class="icon-btn" title="Editar informações do item" onclick="editItem(${index})">✏️</button>
-                            <button class="icon-btn" title="Gerenciar anexos (certificados, laudos, fotos)" onclick="manageAttachments(${index})">📎</button>
+                            <button class="icon-btn" title="Editar item" onclick="editItem(${index})">✏️</button>
+                            <button class="icon-btn delete" title="Excluir item" onclick="deleteItem(${index})">🗑️</button>
                         </div>
                     </td>
                 `;
@@ -1129,30 +1443,78 @@
             renderTable(filteredData);
         }
 
-        // Funções de ação
-        function viewItem(index) {
-            const item = itemsData[index];
-            alert(`Visualizando item:\n\nTítulo: ${item.titulo}\nCódigo: ${item.codigo}\nStatus: ${item.status}\nResponsável: ${item.responsavel}`);
-        }
-
-        function editItem(index) {
-            const item = itemsData[index];
-            alert(`Editando item: ${item.titulo}\n\nEsta funcionalidade abrirá um formulário de edição no SharePoint.`);
-        }
-
-        function manageAttachments(index) {
-            const item = itemsData[index];
-            alert(`Gerenciando anexos do item: ${item.titulo}\n\nAqui você poderá:\n- Visualizar anexos existentes\n- Adicionar novos certificados\n- Fazer upload de laudos\n- Adicionar fotos do componente`);
-        }
-
         // Modal de Novo Item
         function openNewItemModal() {
+            currentEditingIndex = -1;
+            document.getElementById('modalTitle').textContent = 'Novo Item de Homologação';
+            document.getElementById('newItemForm').reset();
             document.getElementById('newItemModal').style.display = 'block';
         }
 
         function closeNewItemModal() {
             document.getElementById('newItemModal').style.display = 'none';
             document.getElementById('newItemForm').reset();
+            currentEditingIndex = -1;
+        }
+
+        // Editar Item
+        function editItem(index) {
+            currentEditingIndex = index;
+            const item = itemsData[index];
+            
+            document.getElementById('modalTitle').textContent = 'Editar Item de Homologação';
+            document.getElementById('titulo').value = item.titulo;
+            document.getElementById('codigoItem').value = item.codigo;
+            document.getElementById('fornecedor').value = item.fornecedor;
+            document.getElementById('categoria').value = item.categoria;
+            document.getElementById('status').value = item.status;
+            document.getElementById('prioridade').value = item.prioridade;
+            document.getElementById('dataInicio').value = convertToDateInput(item.dataInicio);
+            document.getElementById('dataConclusao').value = convertToDateInput(item.dataConclusao);
+            document.getElementById('responsavel').value = item.responsavel;
+            
+            document.getElementById('newItemModal').style.display = 'block';
+        }
+
+        // Converter data para formato de input
+        function convertToDateInput(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('/');
+            if (parts.length === 3) {
+                return `${parts[2]}-${parts[1]}-${parts[0]}`;
+            }
+            return dateStr;
+        }
+
+        // Converter data de input para formato brasileiro
+        function convertToDateBR(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-');
+            if (parts.length === 3) {
+                return `${parts[2]}/${parts[1]}/${parts[0]}`;
+            }
+            return dateStr;
+        }
+
+        // Excluir Item
+        function deleteItem(index) {
+            itemToDeleteIndex = index;
+            document.getElementById('confirmationModal').style.display = 'flex';
+        }
+
+        function confirmDelete() {
+            if (itemToDeleteIndex >= 0) {
+                itemsData.splice(itemToDeleteIndex, 1);
+                saveItemsToStorage(itemsData);
+                renderTable();
+                document.getElementById('confirmationModal').style.display = 'none';
+                itemToDeleteIndex = -1;
+            }
+        }
+
+        function cancelDelete() {
+            document.getElementById('confirmationModal').style.display = 'none';
+            itemToDeleteIndex = -1;
         }
 
         // Lightbox functions
@@ -1165,19 +1527,23 @@
 
         function closeLightbox() {
             document.getElementById('imageLightbox').style.display = 'none';
-            document.getElementById('lightboxImage').src = ''; // Clear image source
+            document.getElementById('lightboxImage').src = '';
         }
 
         // Fechar modal/lightbox ao clicar fora
         window.onclick = function(event) {
             const newItemModal = document.getElementById('newItemModal');
             const imageLightbox = document.getElementById('imageLightbox');
+            const reportModal = document.getElementById('reportModal');
 
             if (event.target === newItemModal) {
                 closeNewItemModal();
             }
             if (event.target === imageLightbox) {
                 closeLightbox();
+            }
+            if (event.target === reportModal) {
+                closeReportModal();
             }
         }
 
@@ -1186,64 +1552,171 @@
             e.preventDefault();
             
             const newItem = {
-                foto: document.getElementById('fotoItem').files[0] ? URL.createObjectURL(document.getElementById('fotoItem').files[0]) : '',
+                foto: itemsData[currentEditingIndex]?.foto || '',
                 titulo: document.getElementById('titulo').value,
                 codigo: document.getElementById('codigoItem').value,
                 fornecedor: document.getElementById('fornecedor').value,
                 categoria: document.getElementById('categoria').value,
                 status: document.getElementById('status').value,
-                dataInicio: new Date(document.getElementById('dataInicio').value).toLocaleDateString('pt-BR'),
-                dataConclusao: document.getElementById('dataConclusao').value ? 
-                    new Date(document.getElementById('dataConclusao').value).toLocaleDateString('pt-BR') : '',
+                dataInicio: convertToDateBR(document.getElementById('dataInicio').value),
+                dataConclusao: convertToDateBR(document.getElementById('dataConclusao').value),
                 responsavel: document.getElementById('responsavel').value,
-                prioridade: document.getElementById('prioridade').value
+                prioridade: document.getElementById('prioridade').value,
             };
 
-            itemsData.push(newItem);
+            // Verificar se há arquivo de foto
+            const fotoInput = document.getElementById('fotoItem');
+            if (fotoInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    newItem.foto = e.target.result;
+                    saveItem(newItem);
+                };
+                reader.readAsDataURL(fotoInput.files[0]);
+            } else {
+                saveItem(newItem);
+            }
+        });
+
+        function saveItem(newItem) {
+            if (currentEditingIndex >= 0) {
+                // Editar item existente
+                itemsData[currentEditingIndex] = newItem;
+            } else {
+                // Adicionar novo item
+                itemsData.push(newItem);
+            }
+            
+            saveItemsToStorage(itemsData);
             renderTable();
             closeNewItemModal();
-            alert('Item adicionado com sucesso!');
-        });
+            alert(currentEditingIndex >= 0 ? 'Item atualizado com sucesso!' : 'Item adicionado com sucesso!');
+        }
+
+        // Função para abrir modal de relatório
+        function openReportModal() {
+            generateReport();
+            document.getElementById('reportModal').style.display = 'block';
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').style.display = 'none';
+        }
 
         // Função para gerar relatório
         function generateReport() {
-            const reportContent = `
-=== RELATÓRIO DE HOMOLOGAÇÃO DE COMPONENTES XCMG ===
+            const total = itemsData.length;
+            const homologado = itemsData.filter(i => i.status === 'Homologado').length;
+            const andamento = itemsData.filter(i => 
+                i.status === 'Em Avaliação' || i.status === 'Em Teste' || i.status === 'Aguardando Submissão'
+            ).length;
+            const reprovado = itemsData.filter(i => i.status === 'Reprovado').length;
 
-Total de Itens: ${itemsData.length}
-Homologados: ${itemsData.filter(i => i.status === 'Homologado').length}
-Em Avaliação: ${itemsData.filter(i => i.status === 'Em Avaliação').length}
-Em Teste: ${itemsData.filter(i => i.status === 'Em Teste').length}
-Aguardando Submissão: ${itemsData.filter(i => i.status === 'Aguardando Submissão').length}
-Reprovados: ${itemsData.filter(i => i.status === 'Reprovado').length}
+            // Atualizar resumo geral
+            document.getElementById('reportTotal').textContent = total;
+            document.getElementById('reportHomologado').textContent = homologado;
+            document.getElementById('reportAndamento').textContent = andamento;
+            document.getElementById('reportReprovado').textContent = reprovado;
 
-Prioridade Alta: ${itemsData.filter(i => i.prioridade === 'Alta').length}
-Prioridade Média: ${itemsData.filter(i => i.prioridade === 'Média').length}
-Prioridade Baixa: ${itemsData.filter(i => i.prioridade === 'Baixa').length}
+            // Distribuição por Status
+            const statusCounts = {};
+            itemsData.forEach(item => {
+                statusCounts[item.status] = (statusCounts[item.status] || 0) + 1;
+            });
 
-Data do Relatório: ${new Date().toLocaleDateString('pt-BR')}
-            `;
-            
-            alert(reportContent);
-            console.log(reportContent);
+            const statusBody = document.getElementById('reportStatusBody');
+            statusBody.innerHTML = '';
+            Object.entries(statusCounts).forEach(([status, count]) => {
+                const percentage = ((count / total) * 100).toFixed(1);
+                statusBody.innerHTML += `
+                    <tr>
+                        <td>${status}</td>
+                        <td>${count}</td>
+                        <td>${percentage}%</td>
+                    </tr>
+                `;
+            });
+
+            // Distribuição por Fornecedor
+            const fornecedorCounts = {};
+            itemsData.forEach(item => {
+                fornecedorCounts[item.fornecedor] = (fornecedorCounts[item.fornecedor] || 0) + 1;
+            });
+
+            const fornecedorBody = document.getElementById('reportFornecedorBody');
+            fornecedorBody.innerHTML = '';
+            Object.entries(fornecedorCounts).sort((a, b) => b[1] - a[1]).forEach(([fornecedor, count]) => {
+                const percentage = ((count / total) * 100).toFixed(1);
+                fornecedorBody.innerHTML += `
+                    <tr>
+                        <td>${fornecedor}</td>
+                        <td>${count}</td>
+                        <td>${percentage}%</td>
+                    </tr>
+                `;
+            });
+
+            // Distribuição por Categoria
+            const categoriaCounts = {};
+            itemsData.forEach(item => {
+                categoriaCounts[item.categoria] = (categoriaCounts[item.categoria] || 0) + 1;
+            });
+
+            const categoriaBody = document.getElementById('reportCategoriaBody');
+            categoriaBody.innerHTML = '';
+            Object.entries(categoriaCounts).sort((a, b) => b[1] - a[1]).forEach(([categoria, count]) => {
+                const percentage = ((count / total) * 100).toFixed(1);
+                categoriaBody.innerHTML += `
+                    <tr>
+                        <td>${categoria}</td>
+                        <td>${count}</td>
+                        <td>${percentage}%</td>
+                    </tr>
+                `;
+            });
         }
 
         // Função para exportar para Excel
         function exportToExcel() {
-            let csvContent = "data:text/csv;charset=utf-8,";
-            csvContent += "Título,Código Item,Fornecedor,Categoria,Status,Data Início,Data Conclusão,Responsável,Prioridade\n";
-            
-            itemsData.forEach(item => {
-                csvContent += `"${item.titulo}","${item.codigo}","${item.fornecedor}","${item.categoria}","${item.status}","${item.dataInicio}","${item.dataConclusao}","${item.responsavel}","${item.prioridade}"\n`;
-            });
+            if (itemsData.length === 0) {
+                alert('Não há itens para exportar.');
+                return;
+            }
 
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", "homologacao_componentes_xcmg.csv");
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            // Preparar dados para o Excel
+            const excelData = itemsData.map(item => ({
+                'Título': item.titulo,
+                'Código Item': item.codigo,
+                'Fornecedor': item.fornecedor,
+                'Categoria': item.categoria,
+                'Status': item.status,
+                'Data Início': item.dataInicio,
+                'Data Conclusão': item.dataConclusao || '-',
+                'Responsável': item.responsavel,
+                'Prioridade': item.prioridade
+            }));
+
+            // Criar workbook
+            const ws = XLSX.utils.json_to_sheet(excelData);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Homologação');
+
+            // Ajustar largura das colunas
+            const colWidths = [
+                { wch: 30 }, // Título
+                { wch: 15 }, // Código Item
+                { wch: 15 }, // Fornecedor
+                { wch: 15 }, // Categoria
+                { wch: 15 }, // Status
+                { wch: 12 }, // Data Início
+                { wch: 12 }, // Data Conclusão
+                { wch: 15 }, // Responsável
+                { wch: 10 }  // Prioridade
+            ];
+            ws['!cols'] = colWidths;
+
+            // Salvar arquivo
+            XLSX.writeFile(wb, 'homologacao_componentes_xcmg.xlsx');
         }
 
         // Inicializar tabela
